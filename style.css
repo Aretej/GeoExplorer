@@ -1,0 +1,131 @@
+/* --- CSS Variables & Reset --- */
+:root {
+  --bg-body: #f1f5f9;
+  --bg-panel: #ffffff;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --danger: #ef4444;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --radius: 8px;
+  --font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+#app {
+  display: grid;
+  grid-template-columns: 310px 1fr 360px;
+  gap: 12px;
+  padding: 12px;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+/* --- Panels --- */
+.panel {
+  background: var(--bg-panel);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.panel-header {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  background: #f8fafc;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.panel-header h3 { margin: 0; font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+
+.panel-body {
+  padding: 12px;
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* --- Accordion / Category Menu --- */
+.category-group {
+  margin-bottom: 4px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.cat-header {
+  width: 100%; padding: 10px; background: #f8fafc; border: none;
+  text-align: left; font-weight: 600; font-size: 13px; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.cat-header:hover { background: #e2e8f0; }
+.cat-header::after { content: '▼'; font-size: 10px; color: var(--text-muted); }
+.cat-header.active { background: #e0f2fe; color: var(--primary); }
+.cat-header.active::after { content: '▲'; }
+
+.cat-content {
+  display: none; padding: 8px; background: #fff;
+  grid-template-columns: 1fr 1fr; gap: 6px;
+  display: none; /* Default hidden, JS toggles class */
+}
+.cat-content.show { display: grid; }
+
+.rock-btn {
+  padding: 8px; font-size: 11px; border: 1px solid var(--border);
+  background: white; border-radius: 4px; cursor: pointer; text-align: center;
+  border-left: 4px solid var(--rock-color); transition: all 0.2s;
+}
+.rock-btn:hover { background: #f8fafc; border-color: #cbd5e1; transform: translateY(-1px); }
+.rock-btn.selected { background: #eff6ff; border-color: var(--primary); font-weight: bold; box-shadow: 0 2px 4px rgba(37,99,235,0.1); }
+
+/* --- Common UI --- */
+label { display: block; font-size: 11px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
+
+input[type="number"], input[type="text"], select {
+  width: 100%; padding: 6px; font-size: 12px;
+  border: 1px solid var(--border); border-radius: 4px; box-sizing: border-box;
+}
+
+button.action-btn {
+  width: 100%; padding: 8px; background: #fff; border: 1px solid var(--border);
+  border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: 600;
+}
+button.action-btn:hover { background: #f1f5f9; }
+button.btn-primary { background: var(--primary); color: white; border: none; }
+button.btn-primary:hover { background: var(--primary-hover); }
+button.btn-danger { color: var(--danger); background: #fef2f2; border-color: #fecaca; }
+
+.tool-row { display: flex; gap: 6px; }
+.tool-btn { flex: 1; padding: 8px; border: 1px solid var(--border); background: white; cursor: pointer; border-radius: 4px; font-size: 12px; }
+.tool-btn.active { background: var(--text-main); color: white; border-color: var(--text-main); }
+
+/* --- Canvas --- */
+.canvas-container {
+  flex: 1; background: #cbd5e1; position: relative;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden; border-radius: 4px;
+}
+canvas { background: white; box-shadow: 0 4px 10px rgba(0,0,0,0.1); max-width: 100%; max-height: 100%; }
+
+/* --- Properties --- */
+.props-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.unit-label { font-size: 10px; color: #94a3b8; font-weight: normal; float: right; }
+
+hr { border: 0; border-top: 1px solid var(--border); margin: 0; }
